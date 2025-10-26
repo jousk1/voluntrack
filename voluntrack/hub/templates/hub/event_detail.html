@@ -1,0 +1,15 @@
+{% extends "hub/base.html" %}
+{% block content %}
+<h2>{{ event.title }}</h2>
+<p class="text-muted">{{ event.date|date:"Y-m-d H:i" }} — {{ event.location }} — <strong>{{ event.department.name }}</strong></p>
+<p>{{ event.description|linebreaks }}</p>
+<p>Remaining spots: <strong>{{ remaining }}</strong></p>
+
+{% if not signed and remaining > 0 %}
+  <a class="btn btn-primary" href="{% url 'hub:event_signup' event.pk %}">Sign up</a>
+{% elif signed %}
+  <span class="badge text-bg-success">You're signed up</span>
+{% else %}
+  <span class="badge text-bg-danger">Full</span>
+{% endif %}
+{% endblock %}

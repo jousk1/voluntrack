@@ -1,0 +1,26 @@
+{% extends "hub/base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<p>Total approved hours: <strong>{{ my_hours }}</strong></p>
+
+<h4>Your Pending Contributions</h4>
+<ul class="list-group mb-4">
+  {% for c in pending %}
+    <li class="list-group-item">{{ c.date }} — {{ c.department.name }} — {{ c.hours }}h — {{ c.description|default:"(no description)" }}</li>
+  {% empty %}
+    <li class="list-group-item">No pending items.</li>
+  {% endfor %}
+</ul>
+
+<h4>Upcoming Events</h4>
+<ul class="list-group">
+  {% for e in upcoming %}
+    <li class="list-group-item d-flex justify-content-between">
+      <span><a href="{% url 'hub:event_detail' e.pk %}">{{ e.title }}</a> — {{ e.date|date:"Y-m-d H:i" }} @ {{ e.location }}</span>
+      <span class="badge text-bg-secondary">{{ e.department.name }}</span>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No upcoming events.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

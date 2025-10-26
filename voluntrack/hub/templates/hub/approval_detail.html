@@ -1,0 +1,14 @@
+{% extends "hub/base.html" %}
+{% block content %}
+<h2>Review Contribution</h2>
+<ul class="list-group mb-3">
+  <li class="list-group-item"><strong>User:</strong> {{ contrib.user.username }}</li>
+  <li class="list-group-item"><strong>Department:</strong> {{ contrib.department.name }}</li>
+  <li class="list-group-item"><strong>Date:</strong> {{ contrib.date }}</li>
+  <li class="list-group-item"><strong>Hours:</strong> {{ contrib.hours }}</li>
+  <li class="list-group-item"><strong>Event:</strong> {{ contrib.event|default:"—" }}</li>
+  <li class="list-group-item"><strong>Description:</strong><br>{{ contrib.description|linebreaks }}</li>
+</ul>
+<a class="btn btn-success" href="{% url 'hub:approval_approve' contrib.pk %}">Approve</a>
+<a class="btn btn-outline-danger" href="{% url 'hub:approval_reject' contrib.pk %}">Reject</a>
+{% endblock %}

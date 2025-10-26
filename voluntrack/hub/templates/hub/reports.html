@@ -1,0 +1,51 @@
+{% extends "hub/base.html" %}
+{% block content %}
+<h2>Reports & Visualizations</h2>
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5 class="card-title">Top 10 Volunteers (Total Approved Hours)</h5>
+      <canvas id="rankChart" height="200"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5 class="card-title">Total Hours by Department</h5>
+      <canvas id="deptChart" height="200"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5 class="card-title">Average Contribution Size by Department</h5>
+      <canvas id="avgChart" height="200"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+const rankLabels = {{ rank_labels|safe }};
+const rankData = {{ rank_data|safe }};
+const deptLabels = {{ dept_labels|safe }};
+const deptData = {{ dept_data|safe }};
+const avgLabels = {{ avg_labels|safe }};
+const avgData = {{ avg_data|safe }};
+
+new Chart(document.getElementById('rankChart'), {
+  type: 'bar',
+  data: { labels: rankLabels, datasets: [{ label: 'Hours', data: rankData }] },
+  options: { responsive: true, plugins: { legend: { display: false } } }
+});
+
+new Chart(document.getElementById('deptChart'), {
+  type: 'pie',
+  data: { labels: deptLabels, datasets: [{ data: deptData }] },
+  options: { responsive: true }
+});
+
+new Chart(document.getElementById('avgChart'), {
+  type: 'bar',
+  data: { labels: avgLabels, datasets: [{ label: 'Avg Hours/Entry', data: avgData }] },
+  options: { responsive: true, plugins: { legend: { display: false } } }
+});
+</script>
+{% endblock %}

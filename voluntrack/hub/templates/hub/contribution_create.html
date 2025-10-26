@@ -1,0 +1,9 @@
+{% extends "hub/base.html" %}
+{% block content %}
+<h2>Log Your Work (goes to coordinator for approval)</h2>
+<form method="post" class="mt-3">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary">Submit</button>
+</form>
+{% endblock %}
